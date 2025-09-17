@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'https://backend-2-on5v.onrender.com/api';
 
 export interface ApiResponse<T = any> {
   success: boolean;
@@ -23,7 +23,7 @@ export const registerUser = async (userData: {
     });
 
     const data = await response.json();
-    
+
     if (!response.ok) {
       return {
         success: false,
@@ -64,7 +64,7 @@ export const loginUser = async (credentials: {
 
     const data = await response.json();
     console.log('Login response:', { status: response.status, data });
-    
+
     if (!response.ok) {
       console.error('Login failed:', data.message || 'Unknown error');
       return {
